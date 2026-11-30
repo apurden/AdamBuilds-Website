@@ -1,5 +1,4 @@
-import { Routes, Route, Outlet } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
+import { Outlet } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Tools from './pages/Tools';
@@ -9,6 +8,8 @@ import About from './pages/About';
 import Audit from './pages/Audit';
 import AuditPrompts from './pages/AuditPrompts';
 import Article from './pages/Article';
+import NotFound from './pages/NotFound';
+import { newsData } from './data/news';
 import Coach from './pages/Coach';
 import CoachPrompt from './pages/CoachPrompt';
 import Motion from './pages/Motion';
@@ -24,11 +25,9 @@ import WorkshopDownload from './pages/WorkshopDownload';
 
 const App: React.FC = () => {
   return (
-    <HelmetProvider>
-      <Layout>
-        <Outlet />
-      </Layout>
-    </HelmetProvider>
+    <Layout>
+      <Outlet />
+    </Layout>
   );
 };
 
@@ -37,10 +36,14 @@ export const routes = [
     path: "/",
     element: <App />,
     children: [
-      { path: "", element: <Home /> },
+      { index: true, element: <Home /> },
       { path: "tools", element: <Tools /> },
       { path: "news", element: <News /> },
-      { path: "news/:year/:month/:slug", element: <Article /> },
+      {
+        path: "news/:year/:month/:slug",
+        element: <Article />,
+        getStaticPaths: () => newsData.map(article => article.path),
+      },
       { path: "glossary", element: <Glossary /> },
       { path: "about", element: <About /> },
       { path: "audit", element: <Audit /> },
@@ -57,6 +60,8 @@ export const routes = [
       { path: "video/skill", element: <VideoSkillDownload /> },
       { path: "workshop", element: <Workshop /> },
       { path: "workshop/pack", element: <WorkshopDownload /> },
+      { path: "404", element: <NotFound /> },
+      { path: "*", element: <NotFound /> },
     ]
   },
 ];

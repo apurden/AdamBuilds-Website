@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { newsData } from '../data/news';
 import FadeIn from '../components/FadeIn';
@@ -8,40 +8,34 @@ import remarkGfm from 'remark-gfm';
 import ArticleMetadata from '../components/ArticleMetadata';
 import { calculateReadTime } from '../utils/readingTime';
 import SEO from '../components/SEO';
+import { SITE_ORIGIN } from '../utils/site';
+import NotFound from './NotFound';
 
 const Article: React.FC = () => {
-  const { year, month, slug } = useParams<{ year: string; month: string; slug: string }>();
-  // We can still find by slug as slugs are unique, but we could also verify year/month
-  const articleIndex = newsData.findIndex(item => item.slug === slug);
+  const { year, month, slug } = useParams();
+  const path = ['/news', year, month, slug].join('/').toLowerCase();
+  const articleIndex = newsData.findIndex(item => item.path === path);
   const article = newsData[articleIndex];
 
-  if (!article) {
-    return <Navigate to="/news" replace />;
-  }
+  if (!article) return <NotFound />;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     "headline": article.title,
-    "image": [article.imageUrl],
-    "datePublished": new Date(article.date).toISOString(),
+    "description": article.excerpt,
+    "mainEntityOfPage": new URL(article.path, SITE_ORIGIN).href,
+    ...(article.imageUrl && { image: [new URL(article.imageUrl, SITE_ORIGIN).href] }),
+    "datePublished": new Date(article.date + " UTC").toISOString().slice(0, 10),
     "author": [{
         "@type": "Person",
         "name": article.author,
-        "url": "https://adambuilds.io/about"
+        "url": new URL("/about", SITE_ORIGIN).href
       }]
   };
 
   // Get the next article, looping back to the first if at the end
   const nextArticle = newsData[(articleIndex + 1) % newsData.length];
-
-  // Helper to get URL components from date
-  const getUrlPath = (dateStr: string, slug: string) => {
-    const date = new Date(dateStr);
-    const yearStr = date.getFullYear();
-    const monthStr = String(date.getMonth() + 1).padStart(2, '0');
-    return `/news/${yearStr}/${monthStr}/${slug}`;
-  };
 
   return (
     <div className="min-h-screen pt-4 px-6 pb-20">
@@ -102,7 +96,7 @@ const Article: React.FC = () => {
           <FadeIn delay={400}>
             <div className="mt-20 pt-10 border-t border-white/10">
               <h3 className="text-2xl font-bold mb-6 text-white text-center">Read Next</h3>
-              <Link to={getUrlPath(nextArticle.date, nextArticle.slug)} className="block group">
+              <Link to={nextArticle.path} className="block group">
                 <div className="relative overflow-hidden rounded-2xl bg-slate-800 aspect-[21/9] flex items-center justify-center p-8">
                   {nextArticle.imageUrl && (
                     <img 

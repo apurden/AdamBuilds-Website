@@ -5,7 +5,7 @@ import { NavLink } from 'react-router-dom';
 const Footer: React.FC = () => {
   return (
     <footer className="bg-black/40 border-t border-white/5 py-12 mt-20">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <div className="col-span-1 md:col-span-1">
            <h3 className="text-xl font-bold mb-4">
             <span className="text-white">Adam</span>
@@ -22,6 +22,19 @@ const Footer: React.FC = () => {
             <li><NavLink to="/tools" className="hover:text-brand-cta transition-colors">AI Tools</NavLink></li>
             <li><NavLink to="/news" className="hover:text-brand-cta transition-colors">News</NavLink></li>
             <li><NavLink to="/glossary" className="hover:text-brand-cta transition-colors">Glossary</NavLink></li>
+          </ul>
+        </div>
+
+        <div className="col-span-1">
+          <h4 className="text-white font-semibold mb-4">Free Resources</h4>
+          <ul className="space-y-2 text-sm text-slate-400">
+            <li><NavLink to="/workshop" className="hover:text-brand-cta transition-colors">Claude Workshop</NavLink></li>
+            <li><NavLink to="/record-a-skill" className="hover:text-brand-cta transition-colors">Claude Skill Builders</NavLink></li>
+            <li><NavLink to="/coach" className="hover:text-brand-cta transition-colors">Claude Coach Prompt</NavLink></li>
+            <li><NavLink to="/motion" className="hover:text-brand-cta transition-colors">Motion Graphics Skill</NavLink></li>
+            <li><NavLink to="/video" className="hover:text-brand-cta transition-colors">Idea to Video Skill</NavLink></li>
+            <li><NavLink to="/usage-bar" className="hover:text-brand-cta transition-colors">Claude Usage Bar Plugin</NavLink></li>
+            <li><NavLink to="/audit" className="hover:text-brand-cta transition-colors">YouTube Channel Audit</NavLink></li>
           </ul>
         </div>
 

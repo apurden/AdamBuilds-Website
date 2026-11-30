@@ -1,10 +1,13 @@
-/news/:slug  /news/2026/03/:slug  301
+# Previously published news paths
+/news/2026/04/open-claw-vs-claude  /news/2026/04/open-claw-vs-anthropic-claude  301
+/news/2026/03/multi-agent-framework-wars  /news/2026/03/multi-agent-framework-wars-big-6  301
+/news/2026/03/apple-siri-gemini-integration  /news/2026/04/apple-siri-gemini-integration  301
+/news/2026/03/open-claw-vs-anthropic-claude  /news/2026/04/open-claw-vs-anthropic-claude  301
+/news/open-claw-vs-claude  /news/2026/04/open-claw-vs-anthropic-claude  301
+/news/multi-agent-framework-wars  /news/2026/03/multi-agent-framework-wars-big-6  301
 
-# Netlify Functions: route /api/* to the matching function before SPA fallback
+# Netlify Functions
 /api/youtube-latest  /.netlify/functions/youtube-latest  200
 /static-loader-data-manifest-*  /.netlify/functions/static-loader-data-manifest  200
 /static-loader-data-manifest-:hash.json  /.netlify/functions/static-loader-data-manifest  200
 /static-loader-data/*  /.netlify/functions/static-loader-data  200
-
-# SPA Rewrite: Redirect all other requests to index.html so React Router can handle them
-/*  /index.html  200

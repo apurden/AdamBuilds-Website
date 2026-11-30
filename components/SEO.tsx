@@ -1,65 +1,44 @@
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import { Head } from 'vite-react-ssg';
 import { useLocation } from 'react-router-dom';
+import { canonicalPath, isIndexablePath, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '../utils/site';
 
 interface SEOProps {
   title?: string;
-  description?: string;
+  description: string;
   image?: string;
   article?: boolean;
-  schema?: any;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
 }
 
-const SEO: React.FC<SEOProps> = ({ 
-  title, 
-  description, 
-  image, 
-  article,
-  schema
-}) => {
+export default function SEO({ title, description, image, article, noindex, schema }: SEOProps) {
   const { pathname } = useLocation();
-  
-  const siteName = "AdamBuilds";
-  const defaultTitle = "AdamBuilds | AI & Vibe Coding";
-  const defaultDescription = "Exploring the intersection of AI tools, workflow automation, and vibe coding. Personal blog and resources by Adam Vincent.";
-  const siteUrl = "https://adambuilds.io";
-  const defaultImage = `${siteUrl}/og-image.png`; // Fallback image
-  
-  const seo = {
-    title: title ? `${title} | ${siteName}` : defaultTitle,
-    description: description || defaultDescription,
-    image: image || defaultImage,
-    url: `${siteUrl}${pathname}`,
-  };
+  const pageTitle = title ? title + ' | ' + SITE_NAME : SITE_TITLE;
+  const path = canonicalPath(pathname);
+  const url = new URL(path, SITE_ORIGIN).href;
+  const imageUrl = new URL(image || '/logo.png', SITE_ORIGIN).href;
+  const indexable = !noindex && isIndexablePath(path);
 
   return (
-    <Helmet>
-      {/* Standard Metadata */}
-      <title>{seo.title}</title>
-      <meta name="description" content={seo.description} />
-      <link rel="canonical" href={seo.url} />
-      
-      {/* Open Graph */}
-      <meta property="og:site_name" content={siteName} />
-      <meta property="og:url" content={seo.url} />
-      <meta property="og:title" content={seo.title} />
-      <meta property="og:description" content={seo.description} />
-      <meta property="og:image" content={seo.image} />
+    <Head>
+      <title>{pageTitle}</title>
+      <meta name="description" content={description} />
+      {indexable ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={imageUrl} />
       <meta property="og:type" content={article ? 'article' : 'website'} />
-      
-      {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={seo.title} />
-      <meta name="twitter:description" content={seo.description} />
-      <meta name="twitter:image" content={seo.image} />
-      
+      <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
       {schema && (
         <script type="application/ld+json">
-          {JSON.stringify(schema)}
+          {JSON.stringify(schema).replace(/</g, '\\u003c')}
         </script>
       )}
-    </Helmet>
+    </Head>
   );
-};
-
-export default SEO;
+}
