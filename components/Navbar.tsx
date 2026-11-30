@@ -57,7 +57,7 @@ const Navbar: React.FC = () => {
       >
         <div className="flex items-center gap-3 group">
             <img 
-              src="https://github.com/apurden/AdamBuilds-Website/releases/download/v1.0-assets/logo.png" 
+              src="/logo.png"
               alt="AdamBuilds Logo" 
               className={`object-contain transition-all duration-500 ${isScrolled ? 'w-8 h-8' : 'w-10 h-10'}`} 
             />

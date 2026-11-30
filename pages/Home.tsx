@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
 import { ArrowRight, PlayCircle, Code, Zap, Bot } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { Head } from 'vite-react-ssg';
 import FadeIn from '../components/FadeIn';
 import CallToAction from '../components/CallToAction';
 import useMagnetic from '../hooks/useMagnetic';
 import SEO from '../components/SEO';
+import { SITE_NAME, SITE_ORIGIN } from '../utils/site';
 import YouTubeReel from '../components/YouTubeReel';
 
 const Home: React.FC = () => {
@@ -24,9 +26,19 @@ const Home: React.FC = () => {
 
   return (
     <div className="min-h-screen">
+      <Head>
+        <meta name="google-site-verification" content="RsA5ePRUvvf_SAg9QNRwiaQftcAF4CghUpSpF1alEa0" />
+        <meta name="msvalidate.01" content="0A6337A7DF5E1D24022D7580519939CA" />
+      </Head>
       <SEO 
-        title="Home" 
-        description="Build Real Software. No Code Required. Exploring the intersection of AI tools, workflow automation, and vibe coding with Adam Vincent."
+        description="Explore AI tools, free Claude skills, and workflow automation guides from Adam Vincent. Learn how to build real software with AI and vibe coding."
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: new URL('/', SITE_ORIGIN).href,
+          author: { '@type': 'Person', name: 'Adam Vincent' },
+        }}
       />
       <section className="relative overflow-hidden pt-20 pb-20 lg:pt-32 lg:pb-32 px-6">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-purple/20 rounded-full blur-[120px] -z-10 animate-pulse-slow"></div>

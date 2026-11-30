@@ -1,10 +1,14 @@
 /// <reference types="vite/client" />
-import { NewsItem } from '../../types';
+import type { NewsItem } from '../../types';
 
-// Use Vite's glob import to discover all news articles automatically
-const articleModules = import.meta.glob<{ article: NewsItem }>('./*/*/*/index.ts', { eager: true });
+const articleModules = import.meta.glob<NewsItem>('./*/*/*/index.ts', {
+  eager: true,
+  import: 'article',
+});
 
-export const newsData: NewsItem[] = Object.values(articleModules)
-  .map((module: any) => module.article)
-  // Sort by date descending (newest first)
+export const newsData = Object.entries(articleModules)
+  .map(([file, article]) => {
+    const [, year, month] = file.split('/');
+    return { ...article, path: ['/news', year, month, article.slug].join('/') };
+  })
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

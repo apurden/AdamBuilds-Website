@@ -50,7 +50,7 @@ const SearchBar: React.FC = () => {
     
     const matchedNews = newsData
       .filter(item => item.title.toLowerCase().includes(q) || item.excerpt.toLowerCase().includes(q))
-      .map(item => ({ ...item, type: 'News', icon: Newspaper, link: `/news/${item.slug}` }));
+      .map(item => ({ ...item, type: 'News', icon: Newspaper, link: item.path }));
 
     const matchedTools = toolsData
       .filter(item => item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q))

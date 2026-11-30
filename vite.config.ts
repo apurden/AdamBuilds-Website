@@ -1,47 +1,57 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { canonicalPath, isIndexablePath, SITE_ORIGIN } from './utils/site';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+export default defineConfig(() => {
+  const renderedPaths = new Set<string>();
 
-export default defineConfig({
-  plugins: [react()],
-  base: '/',
-  resolve: {
-    dedupe: ['react', 'react-dom', 'react-router', 'react-router-dom']
-  },
-  build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
-    copyPublicDir: true
-  },
-  publicDir: 'public',
-  ssgOptions: {
-    script: 'defer',
-    formatting: 'none',
-    includedRoutes(paths) {
-      // Find all news articles via filesystem to avoid import.meta.glob issues
-      const newsDir = path.resolve(__dirname, 'data/news');
-      const newsPaths: string[] = [];
-      
-      if (fs.existsSync(newsDir)) {
-        const years = fs.readdirSync(newsDir).filter(f => /^\d{4}$/.test(f));
-        years.forEach(year => {
-          const yearDir = path.join(newsDir, year);
-          const months = fs.readdirSync(yearDir).filter(f => /^\d{2}$/.test(f));
-          months.forEach(month => {
-            const monthDir = path.join(yearDir, month);
-            const slugs = fs.readdirSync(monthDir).filter(f => fs.statSync(path.join(monthDir, f)).isDirectory());
-            slugs.forEach(slug => {
-              newsPaths.push(`/news/${year}/${month}/${slug}`);
-            });
-          });
+  return {
+    plugins: [react()],
+    base: '/',
+    resolve: {
+      dedupe: ['react', 'react-dom', 'react-router', 'react-router-dom'],
+    },
+    build: {
+      outDir: 'dist',
+      assetsDir: 'assets',
+      copyPublicDir: true,
+    },
+    ssgOptions: {
+      script: 'defer',
+      formatting: 'none',
+      onPageRendered(route, html) {
+        const path = canonicalPath(route);
+        if (isIndexablePath(path)) renderedPaths.add(path);
+        return html;
+      },
+      async onFinished(dir) {
+        const paths = [...renderedPaths].sort();
+        const urls = paths.map(path => {
+          const url = new URL(path, SITE_ORIGIN).href.replaceAll('&', '&amp;');
+          return '  <url><loc>' + url + '</loc></url>';
         });
-      }
-      
-      return [...paths, ...newsPaths];
-    }
-  }
-})
+        const sitemap = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls,
+          '</urlset>',
+          '',
+        ];
+
+        const redirectsPath = join(dir, '_redirects');
+        const existingRules = await readFile(redirectsPath, 'utf8');
+        const articleRedirects = paths.flatMap(path => {
+          const article = path.match(/^\/news\/\d{4}\/\d{2}\/([^/]+)$/);
+          return article ? ['/news/' + article[1] + '  ' + path + '  301'] : [];
+        });
+
+        await Promise.all([
+          writeFile(join(dir, 'sitemap.xml'), sitemap.join('\n')),
+          writeFile(redirectsPath, [...articleRedirects, '', existingRules].join('\n')),
+        ]);
+      },
+    },
+  };
+});
