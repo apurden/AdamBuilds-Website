@@ -2,3 +2,10 @@
 # The old [[headers]] rules for "/*.ts" and "/*.tsx" were removed on Nov 18, 2026:
 # Netlify matched any address ending in "ts" (like /audit/prompts) and sent the
 # page as JavaScript, so browsers showed raw code instead of the page.
+
+# Consolidate the default Netlify address into the site's public domain.
+[[redirects]]
+  from = "https://adambuilds.netlify.app/*"
+  to = "https://adambuilds.io/:splat"
+  status = 301
+  force = true

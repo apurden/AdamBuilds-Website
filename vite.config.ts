@@ -22,13 +22,12 @@ export default defineConfig(() => {
       script: 'defer',
       formatting: 'none',
       onPageRendered(route, html) {
-        const path = canonicalPath(route);
-        if (isIndexablePath(path)) renderedPaths.add(path);
+        renderedPaths.add(canonicalPath(route));
         return html;
       },
       async onFinished(dir) {
         const paths = [...renderedPaths].sort();
-        const urls = paths.map(path => {
+        const urls = paths.filter(isIndexablePath).map(path => {
           const url = new URL(path, SITE_ORIGIN).href.replaceAll('&', '&amp;');
           return '  <url><loc>' + url + '</loc></url>';
         });
@@ -46,10 +45,14 @@ export default defineConfig(() => {
           const article = path.match(/^\/news\/\d{4}\/\d{2}\/([^/]+)$/);
           return article ? ['/news/' + article[1] + '  ' + path + '  301'] : [];
         });
+        const htmlRedirects = paths.filter(path => path !== '/404').map(path => {
+          const file = path === '/' ? '/index.html' : path + '.html';
+          return file + '  ' + path + '  301!';
+        });
 
         await Promise.all([
           writeFile(join(dir, 'sitemap.xml'), sitemap.join('\n')),
-          writeFile(redirectsPath, [...articleRedirects, '', existingRules].join('\n')),
+          writeFile(redirectsPath, [...htmlRedirects, ...articleRedirects, '', existingRules].join('\n')),
         ]);
       },
     },
