@@ -1,4 +1,6 @@
 import { NewsItem } from '../../../../../types';
+// Photo by Emiliano Vittoriosi on Unsplash (fvxNerA8uk0).
+import hero from './chatgpt-hero.webp';
 
 export const article: NewsItem = {
   id: '5',
@@ -10,7 +12,7 @@ export const article: NewsItem = {
   category: 'Product Update',
   tags: ['OpenAI', 'ChatGPT', 'Codex', 'LLM'],
   excerpt: 'OpenAI has unveiled ChatGPT 5.4 and the new 5.4 Codex, bringing unprecedented reasoning, coding capabilities, and multimodal understanding to developers and users alike.',
-  imageUrl: 'https://unsplash.com/photos/fvxNerA8uk0/download?force=true',
+  imageUrl: hero,
   content: `OpenAI has officially unveiled **ChatGPT 5.4** and its developer-focused counterpart, **5.4 Codex**. This release marks a significant milestone in the evolution of large language models, introducing capabilities that bridge the gap between AI assistance and autonomous agency.
 
 ### Unprecedented Reasoning
