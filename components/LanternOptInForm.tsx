@@ -10,8 +10,8 @@ import { MailCheck } from 'lucide-react';
 // prompts", redirect https://adambuilds.io/lantern/prompts, then fill both values.
 // While either value is empty the button stays disabled and the page says email
 // delivery is being connected.
-const KIT_LANTERN_FORM_ID = '';
-const KIT_LANTERN_FORM_UID = '';
+const KIT_LANTERN_FORM_ID = '10274885';
+const KIT_LANTERN_FORM_UID = '44b5378595';
 
 const LanternOptInForm: React.FC = () => {
   const iframeName = `kit-lantern-target-${useId().replace(/:/g, '')}`;
