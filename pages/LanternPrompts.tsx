@@ -79,7 +79,7 @@ const before = [
 
 const myNumbers = [
   'Song: 3 minutes 10 seconds, my voice in Suno, just the vocals and the flute.',
-  '5,686 frames across ten scenes, all drawn in code. No image or video AI.',
+  '5,686 frames across ten scenes, all drawn in code. No AI images and no AI video.',
   'A full render took about 25 minutes on my Mac, at about a quarter of a second a frame.',
   'About five full versions, each one fixing my notes on the last.',
 ];

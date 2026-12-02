@@ -107,7 +107,7 @@ const Lantern: React.FC = () => {
               prompts I'd use to start your own: the word timings, the style
               test, the 3D test, the full build with Claude checking its own
               work, and how to give notes it can fix fast. Every frame drawn in
-              code, no video AI.
+              code, no AI video.
             </p>
           </FadeIn>
 

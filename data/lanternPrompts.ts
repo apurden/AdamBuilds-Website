@@ -17,7 +17,7 @@ export const LANTERN_PROMPTS: LanternPrompt[] = [
     id: 'setup',
     title: 'Get the word timings and a storyboard',
     when: 'Start here, in Claude Code, in a new folder with your song file and lyrics in it.',
-    text: `I want to make an animated music video for my song, with every frame drawn in code. No image or video AI.
+    text: `I want to make an animated music video for my song, with every frame drawn in code. No AI images and no AI video.
 
 My song is [song file name] in this folder, and the lyrics are in [lyrics file name]. The song is about [one or two sentences: the story or the feeling].
 
