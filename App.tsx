@@ -7,6 +7,8 @@ import Glossary from './pages/Glossary';
 import About from './pages/About';
 import Audit from './pages/Audit';
 import AuditPrompts from './pages/AuditPrompts';
+import Lantern from './pages/Lantern';
+import LanternPrompts from './pages/LanternPrompts';
 import Article from './pages/Article';
 import NotFound from './pages/NotFound';
 import { newsData } from './data/news';
@@ -50,6 +52,8 @@ export const routes = [
       { path: "audit/prompts", element: <AuditPrompts /> },
       { path: "coach", element: <Coach /> },
       { path: "coach/prompt", element: <CoachPrompt /> },
+      { path: "lantern", element: <Lantern /> },
+      { path: "lantern/prompts", element: <LanternPrompts /> },
       { path: "motion", element: <Motion /> },
       { path: "motion/skill", element: <MotionSkill /> },
       { path: "record-a-skill", element: <RecordASkill /> },
