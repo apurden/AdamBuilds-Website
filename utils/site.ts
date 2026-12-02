@@ -6,6 +6,7 @@ const unlistedPaths = new Set([
   '/404',
   '/audit/prompts',
   '/coach/prompt',
+  '/lantern/prompts',
   '/motion/skill',
   '/record-a-skill/toolkit',
   '/usage-bar/plugin',
