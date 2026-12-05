@@ -6,6 +6,7 @@ import { canonicalPath, isIndexablePath, SITE_ORIGIN } from './utils/site';
 
 export default defineConfig(() => {
   const renderedPaths = new Set<string>();
+  const articles = new Map<string, { title: string; published: string }>();
 
   return {
     plugins: [react()],
@@ -22,7 +23,15 @@ export default defineConfig(() => {
       script: 'defer',
       formatting: 'none',
       onPageRendered(route, html) {
-        renderedPaths.add(canonicalPath(route));
+        const path = canonicalPath(route);
+        renderedPaths.add(path);
+        if (/^\/news\/\d{4}\/\d{2}\//.test(path)) {
+          const json = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+          if (json) {
+            const article = JSON.parse(json);
+            articles.set(path, { title: article.headline, published: article.datePublished });
+          }
+        }
         return html;
       },
       async onFinished(dir) {
@@ -51,6 +60,9 @@ export default defineConfig(() => {
         });
 
         await Promise.all([
+          writeFile(join(dir, 'analytics-routes.json'), JSON.stringify(
+            Object.fromEntries(paths.filter(path => path !== '/404').map(path => [path, articles.get(path) ?? null]))
+          )),
           writeFile(join(dir, 'sitemap.xml'), sitemap.join('\n')),
           writeFile(redirectsPath, [...htmlRedirects, ...articleRedirects, '', existingRules].join('\n')),
         ]);

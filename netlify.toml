@@ -9,3 +9,9 @@
   to = "https://adambuilds.io/:splat"
   status = 301
   force = true
+
+[functions]
+  included_files = ["dist/analytics-routes.json"]
+
+[functions.analytics-recap]
+  schedule = "0 11-16 * * 5"
